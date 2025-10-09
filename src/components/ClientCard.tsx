@@ -50,7 +50,7 @@ export const ClientCard = ({ client }: { client: Client }) => {
       return;
     }
     try {
-      await axios.patch(`https://crm-server-upd.azurewebsites.net/api/clients/${client._id}/status`, {
+      await axios.patch(`http://localhost:5000/api/clients/${client._id}/status`, {
         status: pendingStatus,
         reason: reason.trim(),
       });
@@ -71,7 +71,7 @@ export const ClientCard = ({ client }: { client: Client }) => {
       if (values.onboardDate) {
         values.onboardDate = values.onboardDate.toISOString();
       }
-      const res = await axios.put(`https://crm-server-upd.azurewebsites.net/api/clients/${client._id}`, values);
+      const res = await axios.put(`http://localhost:5000/api/clients/${client._id}`, values);
       setClientData(res.data);
       message.success("Client details updated successfully!");
       setIsEditModalOpen(false);
@@ -83,7 +83,7 @@ export const ClientCard = ({ client }: { client: Client }) => {
 
   const handleDeleteConfirm = async () => {
     try {
-      await axios.delete(`https://crm-server-upd.azurewebsites.net/api/clients/${client._id}`);
+      await axios.delete(`http://localhost:5000/api/clients/${client._id}`);
       message.success("Client deleted successfully!");
       setIsDeleteModalOpen(false);
       setIsDeleted(true); // Hide the card locally

@@ -101,7 +101,7 @@ const googleGraphCards = [
     const fetchClientInfo = async () => {
       try {
         const res = await axios.get(
-          `https://crm-server-upd.azurewebsites.net/api/clients/${clientId}`
+          `http://localhost:5000/api/clients/${clientId}`
         );
         setClientInfo(res.data); // Adjust if API wraps it inside a key
       } catch (err) {
@@ -117,7 +117,7 @@ const googleGraphCards = [
   useEffect(() => {
     const fetchLeads = async () => {
       const response = await axios.get(
-        "https://crm-server-upd.azurewebsites.net/api/leads/summary/all"
+        "http://localhost:5000/api/leads/summary/all"
       );
 
       // Filter by client
@@ -150,7 +150,7 @@ const googleGraphCards = [
 
       // 1️⃣ Fetch client info
       const clientRes = await axios.get(
-        `https://crm-server-upd.azurewebsites.net/api/clients/${clientId}`
+        `http://localhost:5000/api/clients/${clientId}`
       );
       const client = clientRes.data;
 
@@ -261,7 +261,7 @@ const googleGraphCards = [
 
       // 1. Fetch client info
       const clientRes = await axios.get(
-        `https://crm-server-upd.azurewebsites.net/api/clients/${clientId}`
+        `http://localhost:5000/api/clients/${clientId}`
       );
       const client = clientRes.data;
 
@@ -355,7 +355,7 @@ const googleGraphCards = [
   useEffect(() => {
     const fetchLeads = async () => {
       const response = await axios.get(
-        "https://crm-server-upd.azurewebsites.net/api/leads/summary/all"
+        "http://localhost:5000/api/leads/summary/all"
       );
 
       // Only keep leads for this client
@@ -369,7 +369,7 @@ const googleGraphCards = [
   }, [clientId]);
 
   useEffect(() => {
-    axios.get("https://crm-server-upd.azurewebsites.net/api/leads/summary/all").then((res) => {
+    axios.get("http://localhost:5000/api/leads/summary/all").then((res) => {
       const clientLeads = res.data.filter(
         (lead) => lead.clientId?.toString() === clientId
       );

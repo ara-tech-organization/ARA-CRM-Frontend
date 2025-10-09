@@ -67,7 +67,7 @@ export const DailyLeadEntry = () => {
   useEffect(() => {
     const fetchClients = async () => {
       try {
-        const res = await axios.get("https://crm-server-upd.azurewebsites.net/api/clients");
+        const res = await axios.get("http://localhost:5000/api/clients");
         console.log("Clients fetched:", res.data); // <-- log this!
         setClients(res.data);
       } catch (err) {
@@ -144,7 +144,7 @@ export const DailyLeadEntry = () => {
     };
 
     try {
-      await axios.post("https://crm-server-upd.azurewebsites.net/api/leads", entry);
+      await axios.post("http://localhost:5000/api/leads", entry);
       resetFields();
       setShowSuccessModal(true);
       setTimeout(() => setShowSuccessModal(false), 2500);
@@ -161,7 +161,7 @@ export const DailyLeadEntry = () => {
 
     try {
       const res = await axios.get(
-        `https://crm-server-upd.azurewebsites.net/api/leads/get-lead-by-date`,
+        `http://localhost:5000/api/leads/get-lead-by-date`,
         {
           params: {
             clientId: selectedClient,
@@ -217,7 +217,7 @@ export const DailyLeadEntry = () => {
 
     try {
       await axios.put(
-        `https://crm-server-upd.azurewebsites.net/api/leads/update-lead/${editingLeadId}`,
+        `http://localhost:5000/api/leads/update-lead/${editingLeadId}`,
         updatedData
       );
       setShowEditSuccessModal(true);
@@ -251,7 +251,7 @@ export const DailyLeadEntry = () => {
     };
 
     try {
-      await axios.post("https://crm-server-upd.azurewebsites.net/api/leads", entry);
+      await axios.post("http://localhost:5000/api/leads", entry);
       resetFields();
       setPastEntryDate("");
       setShowSuccessModal(true);

@@ -25,7 +25,7 @@ const AddClientModal = ({ onClientAdded }) => {
     e.preventDefault();
     try {
       const res = await axios.post(
-        "https://crm-server-upd.azurewebsites.net/api/clients",
+        "http://localhost:5000/api/clients",
         formData
       );
       onClientAdded(res.data);

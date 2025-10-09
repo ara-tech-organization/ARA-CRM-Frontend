@@ -50,6 +50,7 @@ import AddClientModal from "@/components/AddClientModal";
 import ClientList from "@/components/ClientList";
 import ClientSection from "@/components/ClientList";
 import LeadSummaryCards from "@/components/LeadSummaryCards";
+import FundEntry from "@/components/FundEntry";
 
 interface DashboardStats {
   totalClients: number;
@@ -72,11 +73,11 @@ const Index = () => {
 
   useEffect(() => {
     axios
-      .get("https://crm-server-upd.azurewebsites.net/api/clients/inactive/count")
+      .get("http://localhost:5000/api/clients/inactive/count")
       .then((res) => setInactiveCount(res.data.inactiveClients))
       .catch((err) => console.error("Error fetching inactive count:", err));
   }, []);
-const handleSearch = (query: string) => {
+  const handleSearch = (query: string) => {
     const target = document.getElementById(`client-${query}`);
     if (target) {
       target.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -141,7 +142,7 @@ const handleSearch = (query: string) => {
     const fetchStats = async () => {
       try {
         const res = await axios.get(
-          "https://crm-server-upd.azurewebsites.net/api/stats/dashboard-stats"
+          "http://localhost:5000/api/stats/dashboard-stats"
         );
         setStats(res.data);
       } catch (err) {
@@ -160,7 +161,7 @@ const handleSearch = (query: string) => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
-      <Header onSearch={handleSearch}/>
+      <Header onSearch={handleSearch} />
 
       <main className="container mx-auto px-6 py-8">
         <div className="mb-8">
@@ -177,30 +178,38 @@ const handleSearch = (query: string) => {
           onValueChange={setActiveTab}
           className="space-y-6"
         >
-          <TabsList className="grid w-full grid-cols-4 bg-white/60 backdrop-blur-sm">
+          <TabsList
+            className="flex w-full overflow-x-auto whitespace-nowrap bg-white/60 backdrop-blur-sm rounded-lg"
+          >
             <TabsTrigger
               value="dashboard"
-              className="data-[state=active]:bg-blue-600 data-[state=active]:text-white"
+              className="flex-1 min-w-[120px] data-[state=active]:bg-blue-600 data-[state=active]:text-white"
             >
               Dashboard
             </TabsTrigger>
             <TabsTrigger
               value="daily-entry"
-              className="data-[state=active]:bg-blue-600 data-[state=active]:text-white"
+              className="flex-1 min-w-[120px] data-[state=active]:bg-blue-600 data-[state=active]:text-white"
             >
               Daily Entry
             </TabsTrigger>
             <TabsTrigger
               value="clients"
-              className="data-[state=active]:bg-blue-600 data-[state=active]:text-white"
+              className="flex-1 min-w-[120px] data-[state=active]:bg-blue-600 data-[state=active]:text-white"
             >
               Clients
             </TabsTrigger>
             <TabsTrigger
               value="reports"
-              className="data-[state=active]:bg-blue-600 data-[state=active]:text-white"
+              className="flex-1 min-w-[120px] data-[state=active]:bg-blue-600 data-[state=active]:text-white"
             >
               Reports
+            </TabsTrigger>
+            <TabsTrigger
+              value="fund-entry"
+              className="flex-1 min-w-[120px] data-[state=active]:bg-blue-600 data-[state=active]:text-white"
+            >
+              Fund Entry
             </TabsTrigger>
           </TabsList>
 
@@ -313,7 +322,10 @@ const handleSearch = (query: string) => {
               </Button> */}
             </div>
 
-           <LeadSummaryCards />
+            <LeadSummaryCards />
+          </TabsContent>
+          <TabsContent value="fund-entry" className="space-y-6">
+            <FundEntry />
           </TabsContent>
         </Tabs>
       </main>

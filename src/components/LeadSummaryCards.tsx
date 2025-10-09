@@ -18,11 +18,11 @@ const LeadSummaryCards = () => {
     const fetchData = async () => {
       try {
         // Step 1: Get active clients
-        const activeRes = await axios.get("https://crm-server-upd.azurewebsites.net/api/clients/active");
+        const activeRes = await axios.get("http://localhost:5000/api/clients/active");
         const activeClientIds = activeRes.data.map(client => client._id);
 
         // Step 2: Get all summaries
-        const summaryRes = await axios.get("https://crm-server-upd.azurewebsites.net/api/leads/summary");
+        const summaryRes = await axios.get("http://localhost:5000/api/leads/summary");
 
         // Step 3: Filter by active clients only
         const filteredData = summaryRes.data.filter((clientSummary) =>

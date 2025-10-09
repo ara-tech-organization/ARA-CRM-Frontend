@@ -21,7 +21,7 @@ export const ClientDetail = () => {
 
   useEffect(() => {
     const fetchDetails = async () => {
-      const leadsRes = await axios.get("https://crm-server-upd.azurewebsites.net/api/leads");
+      const leadsRes = await axios.get("http://localhost:5000/api/leads");
 
       const filtered = leadsRes.data
         .filter((lead) => lead.clientId === id)

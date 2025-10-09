@@ -30,7 +30,7 @@ export const ClientLeadSummary = () => {
   useEffect(() => {
   const fetchActiveClients = async () => {
     try {
-      const res = await axios.get("https://crm-server-upd.azurewebsites.net/api/clients/active");
+      const res = await axios.get("http://localhost:5000/api/clients/active");
       setActiveClients(res.data); // Set active clients
     } catch (err) {
       console.error("Error fetching active clients:", err);
@@ -43,7 +43,7 @@ export const ClientLeadSummary = () => {
   useEffect(() => {
   const fetchSummaries = async () => {
     try {
-      const res = await axios.get("https://crm-server-upd.azurewebsites.net/api/leads/summary");
+      const res = await axios.get("http://localhost:5000/api/leads/summary");
 
       const activeClientIds = activeClients.map((client) => client._id);
 

@@ -16,7 +16,7 @@ const ClientSection = () => {
 
   const fetchClients = async () => {
     try {
-      const res = await axios.get("https://crm-server-upd.azurewebsites.net/api/clients");
+      const res = await axios.get("http://localhost:5000/api/clients");
       setClients(res.data);
     } catch (err) {
       console.error("Error fetching clients", err);
